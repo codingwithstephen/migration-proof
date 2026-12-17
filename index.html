@@ -13,6 +13,7 @@
   p, li { color:var(--mute); }
   .proof { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:16px 20px; margin:32px 0; font-family:ui-monospace,monospace; font-size:15px; }
   .proof b { color:var(--red); }
+  .pilot { border:1px solid var(--red); border-radius:8px; padding:10px 16px; color:var(--ink); }
   .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
   .plan { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; }
   .price { font-size:32px; font-weight:700; color:var(--ink); }
@@ -21,6 +22,7 @@
 </style>
 <main>
   <h1>See what a migration will really do, before you merge it</h1>
+  <p class="pilot"><b>Pilot.</b> For use in development only, on pull requests. Do not point it at a production database.</p>
   <p>Migration Proof checks every pull request and tells you how much data is at stake, not just that a column is being dropped.</p>
   <div class="proof">MG002 · V1__drop_phone.sql:1<br><b>1,200 values affected.</b> Drops column users.phone and its data.</div>
 
@@ -41,8 +43,8 @@
     </div>
     <div class="plan">
       <div class="price">£29</div>
-      <p>Per private repository per month. Row counts on your data. You will get a licence key by email.</p>
-      <p><b>Subscriptions open soon.</b></p>
+      <p>Per private repository per month. Pilot subscription: row counts on a development copy of your data. We email your licence key after payment.</p>
+      <a class="buy" id="buy" href="https://buy.stripe.com/8x26oH2wu5qp7mredEeZ200">Subscribe</a>
     </div>
   </div>
 
