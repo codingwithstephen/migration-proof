@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migration Proof: see what a database migration will really do</title>
+<style>
+  :root { --bg:#fbfaf8; --card:#fff; --ink:#1a1c20; --mute:#5c626d; --line:#e4e1da; --red:#c2362b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111316; --card:#1a1d22; --ink:#eceef1; --mute:#a0a7b3; --line:#2c3037; --red:#ff7a6e; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,sans-serif; }
+  main { max-width:760px; margin:auto; padding:56px 20px; }
+  h1 { font-size:clamp(30px,6vw,46px); line-height:1.15; margin:0 0 16px; }
+  h2 { margin:52px 0 12px; font-size:22px; }
+  p, li { color:var(--mute); }
+  .proof { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:16px 20px; margin:32px 0; font-family:ui-monospace,monospace; font-size:15px; }
+  .proof b { color:var(--red); }
+  .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .plan { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; }
+  .price { font-size:32px; font-weight:700; color:var(--ink); }
+  .buy { display:inline-block; background:var(--ink); color:var(--bg); padding:11px 20px; border-radius:8px; text-decoration:none; font-weight:600; }
+  footer { margin-top:56px; border-top:1px solid var(--line); padding-top:16px; font-size:14px; color:var(--mute); }
+</style>
+<main>
+  <h1>See what a migration will really do, before you merge it</h1>
+  <p>Migration Proof checks every pull request and tells you how much data is at stake, not just that a column is being dropped.</p>
+  <div class="proof">MG002 · V1__drop_phone.sql:1<br><b>1,200 values affected.</b> Drops column users.phone and its data.</div>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Reads EF Core migrations and plain SQL files.</li>
+    <li>Counts affected rows on your own copy of PostgreSQL, SQL Server, MySQL, MariaDB, SQLite or Oracle.</li>
+    <li>Flags data loss, changes that fail on existing data, and possible race conditions.</li>
+    <li>Fails dangerous changes until someone approves them.</li>
+    <li>Runs in your own GitHub Actions. Your code and data are not sent to us.</li>
+  </ul>
+
+  <h2>Pricing</h2>
+  <div class="plans">
+    <div class="plan">
+      <div class="price">£0</div>
+      <p>File checks on any repository. Row counts on public repositories.</p>
+    </div>
+    <div class="plan">
+      <div class="price">£29</div>
+      <p>Per private repository per month. Row counts on your data. You will get a licence key by email.</p>
+      <p><b>Subscriptions open soon.</b></p>
+    </div>
+  </div>
+
+  <h2>Good to know</h2>
+  <p>It is a safety net, not a guarantee. It does not run your migration, and results are only as good as the database copy you give it. Linux x64 runners only.</p>
+  <footer>Migration Proof by Stephen Mooney · <a href="https://github.com/codingwithstephen/migration-proof">Get the GitHub Action</a></footer>
+</main>
+</html>
