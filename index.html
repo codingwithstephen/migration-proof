@@ -26,6 +26,10 @@
   <p>Migration Proof checks every pull request and tells you how much data is at stake, not just that a column is being dropped.</p>
   <div class="proof">MG002 · V1__drop_phone.sql:1<br><b>1,200 values affected.</b> Drops column users.phone and its data.</div>
 
+  <h2>What you get</h2>
+  <p>A comment on the pull request. Part of a real report on a made-up demo database (5 of its 9 findings):</p>
+  <div class="proof"><strong>1 file checked: 6 dangerous, 3 warnings.</strong><br><br>MG002 · Danger<br><b>1,200 values affected.</b> Drops column paymentmethods.CardNumber and its data.<br><br>MG002 · Danger<br><b>900 values affected.</b> Drops column paymentmethods.CardHolderName and its data.<br><br>MG052 · Danger<br><b>1,200 rows affected.</b> Raw SQL updates or deletes every row (no WHERE clause).<br><br>MG001 · Danger<br><b>3 rows affected.</b> Drops table cardtypes and every row in it.<br><br>MG060 · Warning<br>Possible race: data is copied, then the old copy is dropped. Rows the running app writes in between are lost.</div>
+
   <h2>How it works</h2>
   <ul>
     <li>Reads EF Core migrations and plain SQL files.</li>
