@@ -22,6 +22,7 @@
 </style>
 <main>
   <h1>See what a migration will really do, before you merge it</h1>
+  <p><b>Works with EF Core migrations and <code>.sql</code> files</b> (Flyway, goose, dbmate, Prisma, or Django via <code>sqlmigrate</code>). It does not read Hibernate mappings, Liquibase XML or Rails migrations.</p>
   <p class="pilot"><b>Pilot.</b> For use in development only, on pull requests. Do not point it at a production database.</p>
   <p>Migration Proof checks every pull request and tells you how much data is at stake, not just that a column is being dropped.</p>
   <div class="proof">MG002 · V1__drop_phone.sql:1<br><b>1,200 values affected.</b> Drops column users.phone and its data.</div>
